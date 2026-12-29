@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shreyansh Agrawal</title>
+<meta name="description" content="Portfolio of Shreyansh Agrawal, computer science student in Bengaluru: machine learning, LLM apps and full-stack projects.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffc4d3,#141416);--ink:light-dark(#17171a,#f7eef1);--deep:light-dark(#ffffff,#212125);--on:light-dark(#17171a,#f7eef1);--hot:light-dark(#c4260b,#ff7a4d);--line:light-dark(#17171a30,#ffffff2e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Instrument Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gabarito,system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,48px)}p{margin:0}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.band{padding:clamp(40px,6vw,84px) max(5vw,16px)}.band>*{max-width:1240px;margin-inline:auto}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:99px;font:600 17px 'Instrument Sans',system-ui,sans-serif;text-decoration:none;border:2px solid currentColor;background:none;color:inherit;cursor:pointer}
+.btn.full{background:var(--ink);color:var(--bg);border-color:var(--ink)}.btn:hover{text-decoration:underline}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{display:flex;flex-wrap:wrap;gap:4px 24px;padding:14px max(5vw,16px);max-width:calc(1240px + 10vw);margin:auto}
+nav a{min-height:44px;display:flex;align-items:center;text-decoration:none;font-weight:500}nav a:hover{text-decoration:underline}
+.hero{padding-top:clamp(12px,2vw,28px)}
+.hero>div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,60px);align-items:center}
+h1{font-size:clamp(42px,5.4vw,72px)}
+.intro p{font-size:19px;margin:18px 0 26px;max-width:34em}.row{display:flex;flex-wrap:wrap;gap:12px}
+.lab{background:#17171a;color:#f7eef1;border-radius:22px;padding:clamp(16px,2.2vw,26px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lab{background:#212125}}:root[data-theme=dark] .lab{background:#212125}
+.top{display:flex;gap:18px;align-items:center;margin-bottom:14px}
+#pct{font:700 clamp(48px,6vw,68px)/1 Gabarito,sans-serif;min-width:2.35em;color:#ffe08a;font-variant-numeric:tabular-nums}
+.top p{font-size:16px;line-height:1.4}
+#map{display:block;width:100%;height:clamp(220px,27vw,310px);border-radius:10px;touch-action:pan-y;cursor:crosshair}
+.ax{display:flex;justify-content:space-between;gap:12px;font-size:13px;margin:6px 0 14px}
+.sl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 24px}
+.sl label{font-size:14px;display:block}.sl output{font-weight:600;float:right}
+input[type=range]{width:100%;height:32px;margin:0;accent-color:#ff7a4d;cursor:pointer}
+.note{font-size:13px;line-height:1.45;margin-top:10px}
+@media(max-width:860px){.hero>div{grid-template-columns:minmax(0,1fr)}}
+</style>
+<nav aria-label="Main"><a href="#projects">Projects</a><a href="#profiles">Profiles</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+<header class="band hero"><div>
+  <div class="intro">
+    <h1>Shreyansh Agrawal</h1>
+    <p>I’m a computer science student at BMS College of Engineering, Bengaluru. I build machine learning models, LLM apps and the full-stack software around them.</p>
+    <div class="row"><a class="btn full" href="https://github.com/shreyansh1756-lgtm">GitHub</a><a class="btn" href="https://www.linkedin.com/in/shreyansh-agrawal-6711a6265/">LinkedIn</a></div>
+  </div>
+  <section class="lab" aria-label="Live churn model">
+    <div class="top"><div id="pct" aria-live="polite">76%</div><p id="say">My churn model’s score for this customer: likely to stop buying in the next six months.</p></div>
+    <canvas id="map" role="img" aria-label="Heat map of churn score by days since last order and number of orders. The sliders below change the same values."></canvas>
+    <div class="ax"><span>Ordered recently</span><span>Up: more orders</span><span>Long silent</span></div>
+    <div class="sl">
+      <label for="rec">Days since last order <output id="o-rec"></output><input type="range" id="rec" min="1" max="690" value="340"></label>
+      <label for="fre">Orders so far <output id="o-fre"></output><input type="range" id="fre" min="1" max="100" value="2"></label>
+      <label for="avg">Spend per order <output id="o-avg"></output><input type="range" id="avg" min="5" max="150" value="30"></label>
+      <label for="ten">Days as a customer <output id="o-ten"></output><input type="range" id="ten" min="30" max="699" value="370"></label>
+    </div>
+    <p class="note">Tap the map or move a slider. The trained XGBoost model runs in your browser. Dots are the 3,915 synthetic customers in its dataset, and white ones did churn.</p>
+  </section>
+</div></header>
+
+<style>
+.work{background:var(--deep);color:var(--on)}
+.work h2{margin-bottom:clamp(20px,3vw,36px)}
+.p{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px clamp(24px,5vw,72px);padding:clamp(28px,3.6vw,48px) 0;border-top:1px solid var(--line);align-items:center}
+.p h3{font-size:clamp(26px,3vw,36px);margin-bottom:12px}.p .st{font-size:15px;margin:12px 0 6px;color:var(--hot)}
+.p a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.fig{background:#ffc4d3;color:#17171a;border-radius:18px;padding:clamp(16px,2vw,24px);font-size:16px;line-height:1.45}
+.fig q{display:block;font:500 21px/1.25 Gabarito,sans-serif;margin-bottom:14px}
+.fig dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:0}dt{opacity:.8}dd{margin:0;font-weight:600}
+.fig ol{list-style:none;margin:0;padding:0}.fig li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;padding:10px 0;border-top:1px solid #17171a30}.fig li:first-child{border:0}.fig li b{font-weight:600}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;align-items:center;margin:9px 0}.bar i{display:block;height:26px;border-radius:5px;background:#c4260b;color:#fff;font:600 14px/26px 'Instrument Sans',sans-serif;padding-left:9px;white-space:nowrap}
+@media(max-width:760px){.p{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main>
+<section class="band work" id="projects"><div>
+  <h2>Projects</h2>
+  <article class="p"><div><h3>Taskora</h3><p>An agent that turns meeting transcripts into tasks. Separate steps pull out the action, find its owner, set a priority, read the deadline and drop duplicates. Co-built with a teammate.</p><p class="st">Python, Google ADK, Gemini 2.5 Flash</p><a href="https://github.com/shreyansh1756-lgtm/taskora-agent">Taskora on GitHub</a></div>
+    <div class="fig"><q>Rahul will prepare deployment documentation by Friday.</q><dl><dt>Task</dt><dd>Prepare deployment documentation</dd><dt>Owner</dt><dd>Rahul</dd><dt>Priority</dt><dd>High</dd><dt>Deadline</dt><dd>Friday</dd></dl></div></article>
+  <article class="p"><div><h3>EyeD assistant</h3><p>A chat assistant for everyday eye-health questions. It answers only from public patient-education pages, names the pages it used, and never diagnoses.</p><p class="st">Retrieval-augmented generation, chat API, web chat box. Private repo.</p></div>
+    <div class="fig"><ol><li><b>Warning symptom</b><span>Seek urgent care, ahead of anything else</span></li><li><b>Asks for a diagnosis or dose</b><span>Declines and suggests an eye doctor</span></li><li><b>Covered by the sources</b><span>Answers and names the pages</span></li><li><b>Not in the sources</b><span>Says so and doesn’t guess</span></li></ol></div></article>
+  <article class="p"><div><h3>Customer churn predictor</h3><p>The model at the top of this page, from data generation to API. Only about 7% of customers churn, so I weighted the rare class and tuned the threshold on a validation split.</p><p class="st">Python, XGBoost, FastAPI</p><a href="https://github.com/shreyansh1756-lgtm/churn_predictor">Churn predictor on GitHub</a></div>
+    <div class="fig"><div class="bar"><span>ROC-AUC</span><i style="width:82.7%">0.827</i></div><div class="bar"><span>Recall</span><i style="width:37.5%">0.38</i></div><div class="bar"><span>Precision</span><i style="width:24.2%">0.24</i></div><p style="margin-top:14px">Test set, at the tuned 0.60 threshold. About one in four flagged customers really leaves, so it suits a cheap nudge like an email.</p></div></article>
+  <article class="p"><div><h3>PDF chatbot</h3><p>Upload a PDF and ask it questions. The text is split into chunks, indexed, and the closest passages go to the model with your question.</p><p class="st">Python, LangChain, FAISS, Streamlit</p><a href="https://github.com/shreyansh1756-lgtm/chatbot">PDF chatbot on GitHub</a></div>
+    <div class="fig"><ol><li><b>Web app</b><span>TinyLlama 1.1B running locally, free to use</span></li><li><b>Command line</b><span>GPT-4o mini through the OpenAI API</span></li></ol></div></article>
+  <article class="p"><div><h3>Car maintenance tracker</h3><p>Add your vehicles, log each service with its date and cost, and see the history for every car.</p><p class="st">React, Node.js, Express, MongoDB, Docker</p><a href="https://github.com/shreyansh1756-lgtm/car-maintenance-app">Car tracker on GitHub</a></div>
+    <div class="fig"><dl><dt>Vehicle</dt><dd>Brand, model, year, mileage</dd><dt>Service record</dt><dd>Type, date, cost</dd><dt>Backend</dt><dd>REST API with request logging and a health check</dd></dl></div></article>
+</div></section>
+
+<style>
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:clamp(20px,3vw,36px)}
+.links a{display:flex;flex-direction:column;justify-content:space-between;gap:44px;min-height:210px;padding:24px;border-radius:22px;text-decoration:none;background:var(--deep);color:var(--on)}
+.links a+a{background:#c4260b;color:#fff}.links a+a+a{background:#ffe08a;color:#17171a}
+.links strong{font:700 clamp(32px,4vw,46px)/1 Gabarito,sans-serif}.links span{overflow-wrap:anywhere}.links a:hover strong{text-decoration:underline}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 48px;border-top:2px solid var(--ink);padding-top:clamp(28px,4vw,48px)}
+.two dl{margin:0;display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:14px 20px}.two dt{opacity:1;font-weight:600}.two dd{font-weight:400}
+#skills{padding-top:0}
+@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}.two dl{grid-template-columns:minmax(0,1fr);gap:2px}.two dd{margin-bottom:14px}}
+footer{background:var(--deep);color:var(--on)}footer h2{margin-bottom:14px}footer .row{margin-top:24px;align-items:center}#mail{font-size:clamp(18px,2.6vw,26px);font-weight:600;overflow-wrap:anywhere}
+</style>
+<section class="band" id="profiles"><div>
+  <h2>Find me online</h2>
+  <div class="links">
+    <a href="https://github.com/shreyansh1756-lgtm"><strong>GitHub</strong><span>Code for the projects above<br>shreyansh1756-lgtm</span></a>
+    <a href="https://www.linkedin.com/in/shreyansh-agrawal-6711a6265/"><strong>LinkedIn</strong><span>Background and updates<br>shreyansh-agrawal-6711a6265</span></a>
+    <a id="lc" hidden><strong>LeetCode</strong><span id="lc-text"></span></a>
+  </div>
+</div></section>
+<section class="band" id="skills"><div class="two">
+  <h2>Skills</h2>
+  <dl><dt>Languages</dt><dd>Python, JavaScript, SQL</dd><dt>Machine learning</dt><dd>PyTorch, XGBoost, scikit-learn</dd><dt>LLM apps</dt><dd>LangChain, FAISS, Google ADK, Gemini API</dd><dt>Full stack</dt><dd>React, Node.js, Express, FastAPI, MongoDB</dd><dt>Education</dt><dd>B.Tech in Computer Science and Engineering, BMS College of Engineering, graduating May 2028</dd></dl>
+</div></section>
+</main>
+<footer class="band" id="contact"><div>
+  <h2>Get in touch</h2>
+  <p>Email is the best way to reach me about internships or projects.</p>
+  <div class="row"><a id="mail" href="mailto:shreyansh1756@gmail.com">shreyansh1756@gmail.com</a><button class="btn" id="copy" type="button">Copy email</button></div>
+</div></footer>
+
+<script>
+/* LEETCODE: add your username (and solved count) here and the card appears. Leave user empty to hide it. */
+const LEETCODE = { user: '', solved: 0 };
+{
+  const $ = i => document.getElementById(i);
+  if (LEETCODE.user) {
+    $('lc').href = 'https://leetcode.com/u/' + encodeURIComponent(LEETCODE.user) + '/';
+    $('lc-text').textContent = (LEETCODE.solved ? LEETCODE.solved + ' problems solved, ' : '') + LEETCODE.user;
+    $('lc').hidden = false;
+  }
+  $('copy').onclick = async () => {
+    try { await navigator.clipboard.writeText('shreyansh1756@gmail.com'); $('copy').textContent = 'Copied'; }
+    catch { $('copy').textContent = 'Select the address to copy'; }
+  };
+
+  // Churn model: 300 XGBoost trees from the churn_predictor repo.
+  const ids = ['rec', 'fre', 'avg', 'ten'], cv = $('map'), cx = cv.getContext('2d');
+  const XM = 700, YM = Math.log(108);
+  let M = null, queued = false;
+  const val = () => ids.map(i => +$(i).value);
+  const score = (rec, fre, avg, ten) => {
+    const x = [rec, fre, fre * avg, ten, ten / fre]; let s = 0;
+    for (const [f, c, l, r] of M.trees) { let i = 0; while (l[i] >= 0) i = x[f[i]] < c[i] ? l[i] : r[i]; s += c[i]; }
+    return 1 / (1 + Math.exp(-s));
+  };
+  // days on a square-root scale, orders on a log scale
+  const px = (d, w) => Math.sqrt(d / XM) * w, py = (n, h) => h - Math.log(n + .4) / YM * h;
+  const stops = [[38, 44, 70], [206, 62, 78], [255, 122, 61], [255, 224, 138]];
+  const heat = p => { const t = Math.min(p, .999) * 3, i = t | 0, k = t - i; return 'rgb(' + stops[i].map((a, j) => a + (stops[i + 1][j] - a) * k | 0) + ')'; };
+
+  function draw() {
+    queued = false;
+    const [rec, fre, avg, ten] = val();
+    $('o-rec').value = rec; $('o-fre').value = fre; $('o-avg').value = avg; $('o-ten').value = ten;
+    if (!M) return;
+    const p = score(rec, fre, avg, ten);
+    $('pct').textContent = Math.round(p * 100) + '%';
+    $('say').textContent = 'My churn model’s score for this customer: ' + (p >= .6 ? 'likely to stop buying in the next six months.' : 'likely to keep buying over the next six months.');
+    const w = cv.clientWidth, h = cv.clientHeight, d = devicePixelRatio || 1;
+    if (cv.width !== Math.round(w * d) || cv.height !== Math.round(h * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); }
+    cx.setTransform(d, 0, 0, d, 0, 0);
+    cx.fillStyle = '#0e0e10'; cx.fillRect(0, 0, w, h);
+    const nx = 56, ny = 30;
+    for (let i = 0; i < nx; i++) {
+      const day = ((i + .5) / nx) ** 2 * XM; if (day > ten) break;
+      for (let j = 0; j < ny; j++) {
+        const n = Math.max(1, Math.round(Math.exp((1 - (j + .5) / ny) * YM) - .4));
+        cx.fillStyle = heat(score(day, n, avg, ten));
+        cx.fillRect(i * w / nx, j * h / ny, w / nx + .6, h / ny + .6);
+      }
+    }
+    for (const c of [0, 1]) {
+      cx.fillStyle = c ? '#fff' : '#ffdbe566';
+      M.customers.forEach(([a, b, ch], k) => { if (ch === c) { const s = c ? 2.6 : 1.6; cx.fillRect(px(a, w) + (k * 37 % 9 - 4) * .6, py(b, h) + (k * 53 % 11 - 5) * .6, s, s); } });
+    }
+    const X = Math.min(w - 13, Math.max(13, px(rec, w))), Y = Math.min(h - 13, Math.max(13, py(fre, h)));
+    cx.lineWidth = 7; cx.strokeStyle = '#17171a'; cx.beginPath(); cx.arc(X, Y, 9, 0, 7); cx.stroke();
+    cx.lineWidth = 3.5; cx.strokeStyle = '#fff'; cx.stroke();
+  }
+  const ask = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
+  function tie(from) { // nobody can be silent longer than they have been a customer
+    if (+$('rec').value > +$('ten').value) from === 'ten' ? $('rec').value = $('ten').value : $('ten').value = $('rec').value;
+    window.claude?.hot?.snapshot(() => ({ v: val() })); ask();
+  }
+  ids.forEach(i => $(i).addEventListener('input', () => tie(i)));
+  const pick = e => {
+    const b = cv.getBoundingClientRect(), u = Math.min(1, Math.max(0, (e.clientX - b.left) / b.width)), v = Math.min(1, Math.max(0, (e.clientY - b.top) / b.height));
+    $('rec').value = Math.max(1, u * u * XM); $('fre').value = Math.max(1, Math.round(Math.exp((1 - v) * YM) - .4)); tie('rec');
+  };
+  cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); pick(e); });
+  cv.addEventListener('pointermove', e => { if (e.buttons) pick(e); });
+  const start = s => { s?.v?.forEach((x, i) => $(ids[i]).value = x); ask(); };
+  window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+  const ro = new ResizeObserver(ask); ro.observe(cv);
+  fetch('model.json').then(r => { if (!r.ok) throw 0; return r.json(); }).then(m => { M = m; ask(); })
+    .catch(() => { $('say').textContent = 'The model could not load. Reload the page to try again.'; });
+}
+</script>
+</body>
+</html>
